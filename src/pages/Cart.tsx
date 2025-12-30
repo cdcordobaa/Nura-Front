@@ -4,6 +4,7 @@ import { useCart } from "@/hooks/useCart";
 import { useCartStore } from "@/stores/useCartStore";
 import { generateCartWhatsAppUrl } from "@/utils/whatsapp";
 import { t } from "@/i18n";
+import { formatCOP } from "@/utils/money";
 
 export function Cart() {
   const syncing = useCartStore((state) => state.syncing);
@@ -200,7 +201,7 @@ export function Cart() {
               }}
             >
               <span>{t("cart.total")}:</span>
-              <span>{cartData?.totalDisplay ?? "COP $0"}</span>
+              <span>{cartData?.totalDisplay ?? formatCOP(0)}</span>
             </div>
           </div>
 

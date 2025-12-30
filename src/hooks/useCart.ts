@@ -3,6 +3,7 @@ import { cartService } from "@/services/cartService";
 import { mapCartPublicToLine, extractCartMetadata, calculateCartTotal } from "@/models/cart";
 import type { CartLine, CartMetadata } from "@/models/cart";
 import { useCartStore } from "@/stores/useCartStore";
+import { formatCOP } from "@/utils/money";
 
 /**
  * React Query hook for fetching cart with live pricing.
@@ -31,7 +32,7 @@ export function useCart() {
           metadata: null,
           lines: [],
           totalCents: 0,
-          totalDisplay: "COP $0",
+          totalDisplay: formatCOP(0),
           hasUnavailableItems: false,
         };
       }
@@ -41,13 +42,7 @@ export function useCart() {
       const lines = rows.map(mapCartPublicToLine);
       const totalCents = calculateCartTotal(lines);
       const hasUnavailableItems = lines.some(line => !line.isAvailable);
-      
-      // Format total
-      const totalDisplay = new Intl.NumberFormat("es-CO", {
-        style: "currency",
-        currency: "COP",
-        maximumFractionDigits: 0,
-      }).format(totalCents);
+      const totalDisplay = formatCOP(totalCents);
 
       return {
         metadata,

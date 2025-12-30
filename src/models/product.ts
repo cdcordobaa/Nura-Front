@@ -1,4 +1,5 @@
 import type { Database } from "@/types/database";
+import { formatCOP } from "@/utils/money";
 
 type ProductRow = Database["public"]["Tables"]["products"]["Row"];
 
@@ -20,15 +21,11 @@ export interface ProductDetail extends ProductListItem {
 }
 
 /**
- * Format COP price from cents to display string.
+ * Format COP price (integer) to display string.
  * Uses es-CO locale with no decimals.
  */
 export function formatCOPPrice(cents: number): string {
-  return new Intl.NumberFormat("es-CO", {
-    style: "currency",
-    currency: "COP",
-    maximumFractionDigits: 0,
-  }).format(cents);
+  return formatCOP(cents);
 }
 
 /**

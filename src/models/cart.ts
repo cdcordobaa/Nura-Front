@@ -1,5 +1,5 @@
 import type { Database } from "@/types/database";
-import { formatCOPPrice } from "./product";
+import { formatCOP } from "@/utils/money";
 
 type CartPublicRow = Database["public"]["Functions"]["get_cart_public"]["Returns"][0];
 type CartItemType = Database["public"]["Enums"]["cart_item_type"];
@@ -52,8 +52,8 @@ export function mapCartPublicToLine(row: CartPublicRow): CartLine {
     lineTotalCents: row.line_total_cents ?? 0,
     currency: row.currency,
     isAvailable: row.is_available,
-    priceDisplay: formatCOPPrice(row.unit_price_cents ?? 0),
-    lineTotalDisplay: formatCOPPrice(row.line_total_cents ?? 0),
+    priceDisplay: formatCOP(row.unit_price_cents ?? 0),
+    lineTotalDisplay: formatCOP(row.line_total_cents ?? 0),
   };
 }
 
