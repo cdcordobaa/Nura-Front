@@ -38,7 +38,7 @@ export function mapProductToListItem(product: ProductRow): ProductListItem {
   return {
     id: product.id,
     name: product.name,
-    primaryImageUrl: product.images.length > 0 ? product.images[0] : null,
+    primaryImageUrl: product.images && product.images.length > 0 ? product.images[0] ?? null : null,
     priceDisplay: formatCOPPrice(product.price_cents),
     availability: product.stock > 0 ? "in_stock" : "out_of_stock",
     stock: product.stock,
@@ -52,13 +52,13 @@ export function mapProductToDetail(product: ProductRow): ProductDetail {
   return {
     id: product.id,
     name: product.name,
-    primaryImageUrl: product.images.length > 0 ? product.images[0] : null,
+    primaryImageUrl: product.images && product.images.length > 0 ? product.images[0] ?? null : null,
     priceDisplay: formatCOPPrice(product.price_cents),
     availability: product.stock > 0 ? "in_stock" : "out_of_stock",
     stock: product.stock,
     description: product.description,
-    images: product.images,
-    tags: product.tags,
+    images: product.images ?? [],
+    tags: product.tags ?? [],
     priceCents: product.price_cents,
     currency: product.currency,
   };

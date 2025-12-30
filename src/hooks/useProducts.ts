@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { productService } from "@/services/productService";
 import { mapProductToListItem } from "@/models/product";
-import type { ProductListItem } from "@/models/product";
 
 /**
  * React Query hook for fetching all products (server-state caching).

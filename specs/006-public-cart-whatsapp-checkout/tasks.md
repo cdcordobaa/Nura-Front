@@ -9,14 +9,14 @@ description: "Tasks for public cart page + WhatsApp checkout"
 
 ## Phase 1: Public cart page
 
-- [ ] T001 Implement `/cart/:shortId` route
-- [ ] T002 Fetch cart via `get_cart_public(shortId)` and render list + totals (COP)
-- [ ] T003 Handle not found + loading + retry states (Spanish)
+- [x] T001 Implement `/cart/:shortId` route
+- [x] T002 Fetch cart via `get_cart_public(shortId)` and render list + totals (COP)
+- [x] T003 Handle not found + loading + retry states (Spanish)
 
 ## Phase 2: WhatsApp checkout
 
-- [ ] T010 Implement WhatsApp message builder (Spanish template)
-- [ ] T011 Implement `wa.me` URL generation with correct encoding
-- [ ] T012 Block checkout if any `is_available=false`
+- [x] T010 Implement WhatsApp message builder (Spanish template)
+- [x] T011 Implement `wa.me` URL generation with correct encoding
+- [x] T012 Block checkout if any `is_available=false`
 
 

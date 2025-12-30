@@ -1,5 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import { useProduct } from "@/hooks/useProduct";
+import { useCartStore } from "@/stores/useCartStore";
 import { t } from "@/i18n";
 
 export function ProductDetail() {
@@ -169,6 +170,11 @@ export function ProductDetail() {
           )}
           <button
             disabled={product.availability === "out_of_stock"}
+            onClick={() => {
+              if (product.availability === "in_stock") {
+                useCartStore.getState().addItem("product", product.id, 1);
+              }
+            }}
             style={{
               width: "100%",
               padding: "1rem",

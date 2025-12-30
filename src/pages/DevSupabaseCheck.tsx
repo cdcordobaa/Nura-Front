@@ -22,9 +22,10 @@ export function DevSupabaseCheck() {
     try {
       const cart = await cartService.createCart(72);
       setResult(
-        `✅ Cart created successfully!\n` +
-          `Cart ID: ${cart.cart_id}\n` +
-          `Short ID: ${cart.short_id}`
+        t("dev.cartCreatedSuccess", {
+          cartId: cart.cart_id,
+          shortId: cart.short_id,
+        })
       );
     } catch (err) {
       setError(`Exception: ${err instanceof Error ? err.message : String(err)}`);
@@ -35,8 +36,8 @@ export function DevSupabaseCheck() {
 
   return (
     <div style={{ padding: "2rem", maxWidth: "600px", margin: "0 auto" }}>
-      <h1>Supabase Verification (Dev Only)</h1>
-      <p>This page verifies public connectivity with Supabase without authentication.</p>
+      <h1>{t("dev.supabaseCheckTitle")}</h1>
+      <p>{t("dev.supabaseCheckDescription")}</p>
 
       <button
         onClick={testCreateCart}
@@ -48,7 +49,7 @@ export function DevSupabaseCheck() {
           cursor: loading ? "not-allowed" : "pointer",
         }}
       >
-        {loading ? t("common.loading") : "Test Create Cart"}
+        {loading ? t("common.loading") : t("dev.testCreateCart")}
       </button>
 
       {error && (
@@ -62,7 +63,7 @@ export function DevSupabaseCheck() {
             color: "#c33",
           }}
         >
-          <strong>Error:</strong> {error}
+          <strong>{t("dev.error")}:</strong> {error}
         </div>
       )}
 

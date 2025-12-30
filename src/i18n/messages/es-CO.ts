@@ -20,6 +20,42 @@ export const esCO = {
     productNotFound: "Producto no encontrado",
     backToCatalog: "Volver al catálogo",
   },
+  cart: {
+    title: "Carrito de Compras",
+    empty: "Tu carrito está vacío",
+    total: "Total",
+    remove: "Eliminar",
+    quantity: "Cantidad",
+    syncing: "Guardando…",
+    offline: "Sin conexión",
+    syncError: "Error al sincronizar",
+    continueShopping: "Seguir comprando",
+    checkout: "Finalizar por WhatsApp",
+    itemUnavailable: "No disponible",
+    notFound: "Carrito no encontrado",
+    unavailableItemsWarning: "Hay productos no disponibles en tu carrito",
+    unavailableItemsBlock: "No puedes finalizar el pedido mientras haya productos no disponibles",
+  },
+  bundles: {
+    title: "Paquetes",
+    package: "Paquete",
+    emptyState: "No se encontraron paquetes.",
+    errorState: "Error al cargar paquetes",
+    notFound: "Paquete no encontrado",
+    backToBundles: "Volver a paquetes",
+    addToCart: "Agregar paquete al carrito",
+    includes: "Este paquete incluye",
+  },
+  whatsapp: {
+    messageTemplate: "Hola Nura, quiero hacer un pedido.\n\nLink del carrito: {cartLink}\n\n¿Me confirmas disponibilidad y el total final?\n",
+  },
+  dev: {
+    supabaseCheckTitle: "Verificación de Supabase (Solo Desarrollo)",
+    supabaseCheckDescription: "Esta página verifica la conectividad pública con Supabase sin autenticación.",
+    testCreateCart: "Probar Crear Carrito",
+    cartCreatedSuccess: "✅ Carrito creado exitosamente!\nID del carrito: {cartId}\nShort ID: {shortId}",
+    error: "Error",
+  },
 } as const;
 
 
