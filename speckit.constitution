@@ -1,0 +1,253 @@
+# Constitution
+## Natural Supplements E-commerce Platform
+
+**Version:** 1.0  
+**Last Updated:** 2025-12-30  
+**Status:** Active
+
+---
+
+## Preamble
+
+This constitution establishes the immutable architectural principles governing the development of a supplement e-commerce platform for the Colombian market. These articles shape how specifications become code, ensuring consistency, simplicity, and maintainability across all features.
+
+---
+
+## How to Read This Document
+
+- **This file is immutable**: it defines *non-negotiable* principles and their validation gates.
+- **Implementation details live elsewhere**: anything that is likely to evolve (exact tokens, tactics, patterns) is defined in standards docs.
+
+**Standards (living docs):** (index: `docs/standards/README.md`)
+- `docs/standards/design-system.md`
+- `docs/standards/front-architecture.md`
+- `docs/standards/separation-of-concerns.md`
+- `docs/standards/tech-stack.md`
+- `docs/standards/testing-strategy.md`
+- `docs/standards/performance.md`
+- `docs/standards/state-management.md`
+- `docs/standards/i18n-currency.md`
+- `docs/standards/supabase-rls-patterns.md`
+
+---
+
+## Article I: Database-First Architecture
+
+**All features MUST begin with Supabase schema definition before implementation.**
+
+Every persistent feature MUST have:
+- A SQL migration defining schema and constraints
+- Row Level Security (RLS) enabled with explicit policies
+
+*Rationale:* Database is the single source of truth. Schema-first prevents data modeling issues discovered late in development.
+
+**Validation Gate:** No code generation until SQL migration exists and RLS policies are defined.
+
+---
+
+## Article II: Cart as Atomic Unit with Live Pricing
+
+**The shopping cart MUST verify prices against backend before calculating totals.**
+
+Cart totals MUST be derived from **current** database prices, never stale client-side values.
+
+*Rationale:* Prices may change; customers must see and pay current prices. Cached metadata prevents broken UI if products are edited.
+
+**Validation Gate:** Cart total calculation must query current prices from Supabase; never use stale cached prices.
+
+---
+
+## Article III: Bundle as Single Priced Item
+
+**Bundles MUST exist as single cart items with fixed pricing.**
+
+Bundles MUST be represented as **one** cart line item with a fixed bundle price.
+
+*Rationale:* Fixed bundle pricing provides predictable discounts and simple cart math.
+
+**Validation Gate:** Cart total calculation never iterates through bundle products; only top-level item prices.
+
+---
+
+## Article IV: Mobile-First, Performance-First
+
+**All features MUST be optimized for mobile devices and 3G connections.**
+
+The product MUST meet the performance standards defined in `docs/standards/performance.md`.
+
+*Rationale:* 70%+ traffic will be mobile in Colombia; slow connections are common.
+
+**Validation Gate:** Lighthouse score must be ≥90 on mobile before deployment.
+
+---
+
+## Article V: WhatsApp-Centric Checkout
+
+**All checkout flows MUST route through WhatsApp Business.**
+
+Checkout MUST generate a WhatsApp message and link (no in-app payment forms in MVP).
+
+*Rationale:* WhatsApp is trusted in Colombia; removes payment gateway complexity initially.
+
+**Validation Gate:** Checkout button must only generate WhatsApp link; no payment forms allowed.
+
+---
+
+## Article VI: Type Safety First
+
+**All data structures MUST be defined in TypeScript interfaces.**
+
+All database-shaped data MUST be typed, validated at boundaries, and match schema.
+
+*Rationale:* Type safety prevents runtime errors and serves as living documentation.
+
+**Validation Gate:** No any types allowed; all Supabase queries must be typed.
+
+---
+
+## Article VII: State Management Simplicity
+
+**State MUST be managed with Zustand with database synchronization.**
+
+State management MUST follow `docs/standards/state-management.md` (Zustand, persistence, sync).
+
+*Rationale:* Single state management pattern prevents consistency issues.
+
+**Validation Gate:** All cart operations must update both local storage and Supabase atomically.
+
+---
+
+## Article VIII: Galactic Mushroom Aesthetic
+
+**All UI components MUST adhere to the defined design system.**
+
+Visual design MUST follow `docs/standards/design-system.md`.
+
+*Rationale:* Consistent aesthetic builds brand recognition and trust.
+
+**Validation Gate:** Design review required; tokens/typography must match the design system standard.
+
+---
+
+## Article IX: No Authentication in MVP
+
+**User authentication MUST NOT be implemented in Phase 1.**
+
+The MVP MUST be anonymous (no login/signup/password flows).
+
+*Rationale:* Reduces friction; authentication adds complexity without value in MVP.
+
+**Validation Gate:** Any PR introducing auth system must be rejected until Phase 2.
+
+---
+
+## Article X: Spanish-First Content
+
+**All user-facing content MUST be in Colombian Spanish.**
+
+Content and formatting MUST follow `docs/standards/i18n-currency.md`.
+
+*Rationale:* Target market is Spanish-speaking Colombians; English creates barriers.
+
+**Validation Gate:** No English strings in UI; code comments/docs can be English.
+
+---
+
+## Amendment Process
+
+### Requirements for Constitutional Amendment
+
+1. **Explicit Documentation**
+   - Clear rationale for change
+   - Evidence from implementation experience
+   - Impact analysis on existing specifications
+
+2. **Review and Approval**
+   - Project maintainer review required
+   - Discussion of backwards compatibility
+   - Assessment of effect on existing features
+
+3. **Backwards Compatibility Assessment**
+   - How will existing specs be affected?
+   - Migration path for existing features
+   - Timeline for deprecation if breaking
+
+### Amendment History
+
+- 2025-12-29: Editorial refactor — moved implementation details into `docs/standards/*` without changing the constitutional rules.
+- 2025-12-30: Editorial update — added standards index reference and expanded standards list; no constitutional rules changed.
+
+---
+
+## Constitutional Enforcement
+
+### Phase -1: Constitutional Review
+
+Before any specification is considered complete, it must pass constitutional review:
+
+**Checklist:**
+- [ ] Article I: Database schema defined?
+- [ ] Article II: Cart uses live pricing from backend?
+- [ ] Article III: Bundles as single items?
+- [ ] Article IV: Mobile-optimized?
+- [ ] Article V: WhatsApp checkout only?
+- [ ] Article VI: TypeScript types defined?
+- [ ] Article VII: Zustand + Supabase sync?
+- [ ] Article VIII: Design system followed?
+- [ ] Article IX: No auth implemented?
+- [ ] Article X: Spanish-first content?
+
+**Outcome:** Specification cannot proceed to planning phase if any constitutional article is violated.
+
+---
+
+## Summary of Principles
+
+```
+Database First        →  Schema before code
+Cart Live Pricing     →  Backend prices always current
+Bundle as Unit        →  Fixed price, one item
+Mobile First          →  Performance critical
+WhatsApp Checkout     →  No payment gateway
+Type Safety           →  TypeScript everywhere
+Simple State          →  Zustand + DB sync
+Design System         →  Galactic mushroom
+No Auth               →  Frictionless MVP
+Spanish First         →  Colombian audience
+```
+
+---
+
+## Non-Negotiable Constraints
+
+These constraints cannot be changed without creating a new constitution:
+
+1. **Supabase as Database** - No alternative databases
+2. **WhatsApp as Checkout** - No inline payment processing in MVP
+3. **TypeScript** - No JavaScript-only files
+4. **Mobile-First** - Desktop is secondary
+5. **Spanish Language** - Primary language for all UX
+6. **No Authentication** - Phase 1 is auth-free
+7. **Cart Database Storage** - Carts must persist to DB
+8. **Bundle Fixed Pricing** - No dynamic bundle pricing
+
+---
+
+## Usage with AI Assistants
+
+When working with AI coding assistants on this project:
+
+1. **Always reference this constitution** before generating code
+2. **Validate specifications** against all 10 articles
+3. **Reject implementations** that violate any article
+4. **Update constitution** only through amendment process
+5. **Treat articles as gates** - block progress if violated
+
+This constitution is designed to work with GitHub Copilot, Claude Code, Cursor, and other AI assistants using the SpecKit framework.
+
+---
+
+**Constitution Status:** ✅ Active  
+**Project Phase:** MVP Development  
+**Next Review:** After first 100 orders
+
