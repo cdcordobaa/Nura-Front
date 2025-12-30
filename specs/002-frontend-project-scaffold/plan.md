@@ -1,33 +1,54 @@
-# Implementation Plan: Frontend Project Scaffold (Vite + React + TypeScript)
+# Implementation Plan: Frontend Project Scaffold
 
 **Branch**: `002-frontend-project-scaffold` | **Date**: 2025-12-30 | **Spec**: `specs/002-frontend-project-scaffold/spec.md`
+**Input**: Feature specification from `/specs/002-frontend-project-scaffold/spec.md`
 
 ## Summary
 
-Scaffold the frontend project foundation per the provided plan, with constitutional corrections:
+Scaffold the frontend project foundation to unblock implementation, while enforcing:
 
-- TypeScript-first React app (Vite)
-- React Router baseline
-- Supabase client configured **without auth helpers**
-- Tooling: lint/format/test baseline (as standards recommend)
+- No authentication in MVP
+- Typed Supabase access
+- A minimal routing shell
+- Baseline lint/format/test tooling
 
 ## Technical Context
 
-**Language**: TypeScript  
-**UI**: React  
-**Routing**: React Router  
-**State**: Zustand (later specs)  
-**Server-state**: React Query (later specs)  
-**DB**: Supabase (see spec `001-supabase-core-schema`)  
+**Language/Version**: TypeScript (version per repo toolchain)  
+**Primary Dependencies**: React, Router, Supabase client library, Zustand (later specs), React Query (later specs), Zod (recommended)  
+**Storage**: Supabase (see `specs/001-supabase-core-schema/`)  
+**Testing**: Vitest + React Testing Library (per `docs/standards/testing-strategy.md`)  
+**Target Platform**: Mobile-first web  
+**Project Type**: Web app (frontend)  
+**Performance Goals**: Keep baseline bundle light; validate with Lighthouse mobile ≥ 90 before deploy (Article IV; later)  
+**Constraints**:
+- No auth in MVP (Article IX)
+- Type safety (Article VI)
+- Spanish-first UI strings (Article X)
+**Scale/Scope**: MVP scaffolding only (no feature pages beyond placeholders)
 
 ## Constitution Check
 
-- [x] **Article IX (No auth)**: do not include Supabase auth helpers in MVP
-- [x] **Article VI (Type safety)**: TS-first scaffold
+*GATE: Must pass before implementation work proceeds.*
 
-## Project Structure (target; to be implemented later)
+- [x] **Article VI (Type safety)**: scaffold is typed by default and forbids `any`
+- [x] **Article IX (No auth)**: no auth helpers, no login flows
+- [ ] **Article X (Spanish-first)**: ensure any placeholder UI strings are Spanish (implementation validation)
 
-Use the provided plan’s structure, but keep cart/bundles isolated by domain:
+## Project Structure
+
+### Documentation (this feature)
+
+```text
+specs/002-frontend-project-scaffold/
+├── plan.md
+├── spec.md
+└── tasks.md
+```
+
+### Source Code (repository root)
+
+Target structure for implementation (align with your Phase 1 plan):
 
 ```text
 src/
@@ -41,16 +62,12 @@ src/
 └── lib/
 ```
 
-## Dependencies (spliced)
+**Structure Decision**: Use a web-app layout under `src/` and keep domain features isolated as they arrive in later specs.
 
-Allowed MVP deps include:
-- `@supabase/supabase-js`
-- `zustand`
-- `@tanstack/react-query`
-- `zod`
-- `react-router-dom`
+## Complexity Tracking
 
-Explicitly NOT allowed in MVP:
-- `@supabase/auth-helpers-*`
+| Violation | Why Needed | Simpler Alternative Rejected Because |
+|-----------|------------|-------------------------------------|
+| N/A | N/A | N/A |
 
 

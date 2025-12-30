@@ -19,6 +19,8 @@ Apply:
 
 If the agent has MCP access to Supabase, it MUST apply this migration by executing the SQL via MCP (creating all tables/types/triggers/RLS/RPC) before any app implementation begins.
 
+**Note**: When migrations are applied via MCP, they are automatically tracked in Supabase migration history. The canonical migration files are stored in `supabase/migrations/` (see `.specify/memory/migration-conventions.md` for details). The spec copy in `specs/001-supabase-core-schema/migrations/` serves as documentation only.
+
 ### Using Supabase SQL editor
 
 1. Open Supabase → SQL Editor
