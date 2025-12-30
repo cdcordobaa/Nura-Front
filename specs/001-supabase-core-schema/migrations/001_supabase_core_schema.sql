@@ -152,7 +152,10 @@ begin
     raise exception 'p_length must be positive';
   end if;
 
-  bytes := gen_random_bytes(p_length);
+  -- Supabase installs pgcrypto in schema `extensions` (not `public`).
+  -- This function may be called from SECURITY DEFINER code with a restricted search_path,
+  -- so we schema-qualify to avoid "function gen_random_bytes(...) does not exist".
+  bytes := extensions.gen_random_bytes(p_length);
   for i in 0..(p_length - 1) loop
     idx := (get_byte(bytes, i) % length(alphabet)) + 1;
     out_text := out_text || substr(alphabet, idx, 1);
