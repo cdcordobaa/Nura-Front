@@ -12,6 +12,12 @@ description: "Task list template for feature implementation"
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
+## Progress Tracking (Required)
+
+- `tasks.md` is the canonical progress tracker for the feature.
+- When a task is completed, update its checkbox to `- [x]` immediately.
+- Do not mark phases/checkpoints complete unless the underlying tasks are checked off.
+
 ## Format: `[ID] [P?] [Story] Description`
 
 - **[P]**: Can run in parallel (different files, no dependencies)
