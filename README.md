@@ -8,6 +8,8 @@ Frontend for the natural supplements e-commerce platform (MVP).
 - **Vite** (build tool)
 - **React Router** (routing)
 - **Supabase** (backend/database)
+- **Zustand** (client state management - required)
+- **React Query** (server state caching - recommended for catalog)
 - **Vitest** + **Testing Library** (testing)
 - **ESLint** + **Prettier** (linting/formatting)
 
@@ -75,16 +77,50 @@ src/
 └── types/          # TypeScript types (database types)
 ```
 
+## Layer Rules
+
+This project follows a **layered architecture** to maintain separation of concerns:
+
+- **Presentation** (pages + components): Orchestrates UI and calls store actions. Avoid business logic.
+- **State** (Zustand stores): Holds UI-facing state, exposes actions + selectors, handles optimistic updates + sync.
+- **Service** (Supabase/API integrations): Talks to Supabase (queries/RPC), WhatsApp link generation, etc.
+- **Model** (data mapping + business rules): Maps raw data ↔ UI models; contains business rules (but not UI concerns).
+- **Utility** (pure helpers): Pure helpers (format COP, `short_id` generation, invariant checks).
+
+### Store Connection Rule
+
+- **Default**: Only **Organisms** (components in `src/components/features/`) connect to Zustand stores.
+- **Exception**: If a Molecule connects to a store for performance, it must be documented in the component and kept minimal (no side effects).
+
+### Separation of Concerns
+
+- **Presentation MUST NOT**: fetch directly from Supabase or implement business rules (stock checks, totals, validation).
+- **Business logic** lives in headless hooks; data access in services; mapping in models.
+
+For detailed architecture guidance, see:
+- [`docs/standards/front-architecture.md`](docs/standards/front-architecture.md)
+- [`docs/standards/separation-of-concerns.md`](docs/standards/separation-of-concerns.md)
+
 ## Conventions
 
 - **TypeScript-first**: No `.js` files in project code
 - **No authentication**: MVP does not include login/signup (Article IX)
 - **Type-safe**: No `any` in boundaries (Article VI)
+- **Spanish-first UX**: All user-facing UI strings must be Colombian Spanish (Article X). See [`docs/standards/i18n-currency.md`](docs/standards/i18n-currency.md)
+
+## Performance Gate
+
+Before deployment, ensure:
+
+- **Mobile Lighthouse**: ≥ 90 (target)
+- **Mobile baseline**: Verify key flows on 375px viewport
+- Reference: [`docs/standards/performance.md`](docs/standards/performance.md)
 
 ## Next Steps
 
 See `specs/` for upcoming features:
 - Spec 003: Product Catalog
-- Spec 004: Cart MVP Sync
-- Spec 005: Public Cart + WhatsApp Checkout
+- Spec 004: Foundation Reconciliation (standards alignment)
+- Spec 005: Cart MVP Sync
+- Spec 006: Public Cart + WhatsApp Checkout
 

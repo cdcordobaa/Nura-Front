@@ -1,34 +1,17 @@
-import { useState, useEffect, useMemo } from "react";
-import { productService } from "@/services/productService";
-import { mapProductToListItem } from "@/models/product";
-import type { ProductListItem } from "@/models/product";
+import { useMemo } from "react";
+import { useProducts } from "@/hooks/useProducts";
+import { useProductStore } from "@/stores/useProductStore";
 import { ProductCard } from "@/components/molecules/ProductCard";
 import { useDebounce } from "@/hooks/useDebounce";
 import { t } from "@/i18n";
 
 export function Products() {
-  const [products, setProducts] = useState<ProductListItem[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [searchQuery, setSearchQuery] = useState("");
+  // Server state: fetched via React Query hook (calls productService internally)
+  const { data: products = [], isLoading: loading, error: queryError } = useProducts();
+  
+  // Client state: search query from Zustand store
+  const { searchQuery, setSearchQuery } = useProductStore();
   const debouncedSearchQuery = useDebounce(searchQuery, 300);
-
-  useEffect(() => {
-    async function fetchProducts() {
-      try {
-        setLoading(true);
-        setError(null);
-        const data = await productService.getAll();
-        setProducts(data.map(mapProductToListItem));
-      } catch (err) {
-        setError(err instanceof Error ? err.message : String(err));
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchProducts();
-  }, []);
 
   // Client-side search filtering (debounced)
   const filteredProducts = useMemo(() => {
@@ -50,11 +33,12 @@ export function Products() {
     );
   }
 
-  if (error) {
+  if (queryError) {
+    const errorMessage = queryError instanceof Error ? queryError.message : String(queryError);
     return (
       <div style={{ padding: "2rem", textAlign: "center" }}>
         <p>{t("catalog.errorState")}</p>
-        <p style={{ color: "#c33", marginTop: "0.5rem" }}>{error}</p>
+        <p style={{ color: "#c33", marginTop: "0.5rem" }}>{errorMessage}</p>
         <button
           onClick={() => window.location.reload()}
           style={{

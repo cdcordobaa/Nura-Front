@@ -49,9 +49,9 @@ description: "Tasks to reconcile repo foundation with docs/standards/* before pr
 
 ## Phase 2: Dependency Alignment (Implementation tasks — required by standards)
 
-- [ ] T010 Add Zustand dependency (required) to `package.json` (see `docs/standards/tech-stack.md`)
-- [ ] T011 Add React Query dependency (recommended for catalog) to `package.json` (see `docs/standards/tech-stack.md`)
-- [ ] T012 Verify prohibited MVP dependencies are NOT present in `package.json`:
+- [x] T010 Add Zustand dependency (required) to `package.json` (see `docs/standards/tech-stack.md`)
+- [x] T011 Add React Query dependency (recommended for catalog) to `package.json` (see `docs/standards/tech-stack.md`)
+- [x] T012 Verify prohibited MVP dependencies are NOT present in `package.json`:
   - `@supabase/auth-helpers-*`, `@supabase/auth-ui-*`
   - `stripe*`, `@stripe/*`
 
@@ -61,19 +61,19 @@ description: "Tasks to reconcile repo foundation with docs/standards/* before pr
 
 ## Phase 3: Architecture Alignment (Implementation tasks — required by standards)
 
-- [ ] T020 Ensure required layer directories exist (create or keep placeholders):
+- [x] T020 Ensure required layer directories exist (create or keep placeholders):
   - `src/pages/`
   - `src/components/`
   - `src/stores/`
   - `src/services/`
   - `src/models/`
   - `src/utils/`
-- [ ] T021 Create standardized store entry points (placeholders are fine; implementations happen in feature specs):
+- [x] T021 Create standardized store entry points (placeholders are fine; implementations happen in feature specs):
   - `src/stores/useProductStore.ts`
   - `src/stores/useCartStore.ts`
   - `src/stores/useUIStore.ts`
   - (optional) `src/stores/useBundleStore.ts`
-- [ ] T022 Add a “Layer Rules” section to `README.md` that links to:
+- [x] T022 Add a "Layer Rules" section to `README.md` that links to:
   - `docs/standards/front-architecture.md`
   - `docs/standards/separation-of-concerns.md`
 
@@ -83,8 +83,8 @@ description: "Tasks to reconcile repo foundation with docs/standards/* before pr
 
 ## Phase 4: Spanish-first Gate (Docs + guardrails)
 
-- [ ] T030 Ensure i18n guidance is explicit in specs: user-visible UI strings must be Colombian Spanish and sourced via `t()` from `src/i18n/` (Article X; see `docs/standards/i18n-currency.md`)
-- [ ] T031 Document the “English docs policy” in `specs/004-foundation-reconciliation/spec.md`:
+- [x] T030 Ensure i18n guidance is explicit in specs: user-visible UI strings must be Colombian Spanish and sourced via `t()` from `src/i18n/` (Article X; see `docs/standards/i18n-currency.md`)
+- [x] T031 Document the "English docs policy" in `specs/004-foundation-reconciliation/spec.md`:
   - specs/plans/tasks may be written in English
   - user-facing UX strings must remain Colombian Spanish
 
@@ -92,7 +92,7 @@ description: "Tasks to reconcile repo foundation with docs/standards/* before pr
 
 ## Phase 5: Performance Gate (Standards requirement)
 
-- [ ] T040 Add a repeatable Lighthouse validation note to `README.md`:
+- [x] T040 Add a repeatable Lighthouse validation note to `README.md`:
   - target ≥ 90 mobile
   - verify key flows on 375px viewport
   - reference `docs/standards/performance.md`

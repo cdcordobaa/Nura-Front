@@ -1,10 +1,13 @@
 import { useState } from "react";
-import { supabase } from "@/lib/supabase";
+import { cartService } from "@/services/cartService";
 import { t } from "@/i18n";
 
 /**
  * Dev-only page to verify Supabase public connectivity.
  * Tests anonymous cart creation via RPC (no auth required).
+ * 
+ * Note: This dev page calls the service directly for testing purposes.
+ * In production features, cart operations should go through React Query hooks + Zustand store.
  */
 export function DevSupabaseCheck() {
   const [result, setResult] = useState<string>("");
@@ -17,25 +20,12 @@ export function DevSupabaseCheck() {
     setResult("");
 
     try {
-      const { data, error: rpcError } = await supabase.rpc("create_cart", {
-        p_expires_in_hours: 72,
-      });
-
-      if (rpcError) {
-        setError(`Error: ${rpcError.message}`);
-        return;
-      }
-
-      if (data && data.length > 0) {
-        const cart = data[0];
-        setResult(
-          `✅ Cart created successfully!\n` +
-            `Cart ID: ${cart.cart_id}\n` +
-            `Short ID: ${cart.short_id}`
-        );
-      } else {
-        setError("No data received from RPC");
-      }
+      const cart = await cartService.createCart(72);
+      setResult(
+        `✅ Cart created successfully!\n` +
+          `Cart ID: ${cart.cart_id}\n` +
+          `Short ID: ${cart.short_id}`
+      );
     } catch (err) {
       setError(`Exception: ${err instanceof Error ? err.message : String(err)}`);
     } finally {

@@ -1,42 +1,17 @@
-import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
-import { productService } from "@/services/productService";
-import { mapProductToDetail } from "@/models/product";
-import type { ProductDetail as ProductDetailType } from "@/models/product";
+import { useProduct } from "@/hooks/useProduct";
 import { t } from "@/i18n";
 
 export function ProductDetail() {
   const { id } = useParams<{ id: string }>();
-  const [product, setProduct] = useState<ProductDetailType | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!id) {
-      setError("Invalid product ID");
-      setLoading(false);
-      return;
-    }
-
-    async function fetchProduct() {
-      try {
-        setLoading(true);
-        setError(null);
-        const data = await productService.getById(id);
-        if (!data) {
-          setError("not_found");
-          return;
-        }
-        setProduct(mapProductToDetail(data));
-      } catch (err) {
-        setError(err instanceof Error ? err.message : String(err));
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchProduct();
-  }, [id]);
+  
+  // Server state: fetched via React Query hook (calls productService internally)
+  const { data: product, isLoading: loading, error: queryError } = useProduct(id);
+  
+  // Handle error state
+  const error = queryError 
+    ? (queryError instanceof Error ? queryError.message : String(queryError))
+    : (!product && !loading ? "not_found" : null);
 
   if (loading) {
     return (
@@ -46,7 +21,7 @@ export function ProductDetail() {
     );
   }
 
-  if (error === "not_found" || !product) {
+  if (error === "not_found" || (!product && !loading)) {
     return (
       <div style={{ padding: "2rem", textAlign: "center" }}>
         <p>{t("catalog.productNotFound")}</p>
@@ -85,6 +60,11 @@ export function ProductDetail() {
         </button>
       </div>
     );
+  }
+
+  // Type guard: product must exist at this point
+  if (!product) {
+    return null;
   }
 
   return (
