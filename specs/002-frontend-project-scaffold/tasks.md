@@ -6,7 +6,7 @@ description: "Tasks for frontend project scaffold (Vite + React + TypeScript)"
 # Tasks: Frontend Project Scaffold
 
 **Input**: Design documents from `/specs/002-frontend-project-scaffold/`  
-**Prerequisites**: plan.md (required), spec.md (required for user stories)
+**Prerequisites**: plan.md (required), spec.md (required for user stories). If validating Supabase RPC connectivity, ensure Spec `001-supabase-core-schema` is applied.
 
 **Tests**: Optional. Include only baseline test setup as part of scaffolding.
 
@@ -44,6 +44,7 @@ description: "Tasks for frontend project scaffold (Vite + React + TypeScript)"
 - [ ] T005 Configure test tooling baseline (Vitest + Testing Library) and setup file in `src/test/` or equivalent
 - [ ] T006 Configure minimal routing shell and placeholder routes in `src/pages/` (Spanish-first strings)
 - [ ] T007 Configure typed Supabase client wrapper in `src/lib/supabase.ts` (no auth helpers)
+- [ ] T007b Configure centralized UX strings (Spanish-first) using `src/i18n/` (see Spec `007-i18n-strings`)
 
 **Checkpoint**: Foundation ready — dev server runs, routing works, and Supabase connectivity is wired (no auth).
 
