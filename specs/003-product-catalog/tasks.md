@@ -27,9 +27,9 @@ description: "Tasks for product catalog (browse/search/detail)"
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-- [ ] T001 Verify baseline dependencies exist in `package.json` (`react`, `react-router-dom`, `@supabase/supabase-js`, `zod`)
-- [ ] T002 Verify Spanish-first i18n exists under `src/i18n/` and that UI strings must be sourced via `t()` (no hardcoded English)
-- [ ] T003 Add catalog i18n keys in `src/i18n/messages/es-CO.ts` (e.g., catalog title, search placeholder, empty state, error, retry)
+- [x] T001 Verify baseline dependencies exist in `package.json` (`react`, `react-router-dom`, `@supabase/supabase-js`, `zod`)
+- [x] T002 Verify Spanish-first i18n exists under `src/i18n/` and that UI strings must be sourced via `t()` (no hardcoded English)
+- [x] T003 Add catalog i18n keys in `src/i18n/messages/es-CO.ts` (e.g., catalog title, search placeholder, empty state, error, retry)
 
 ---
 
@@ -37,9 +37,9 @@ description: "Tasks for product catalog (browse/search/detail)"
 
 **⚠️ CRITICAL**: Catalog implementation depends on DB schema being applied (Spec `001`).
 
-- [ ] T004 Confirm Spec `001-supabase-core-schema` migration is applied and `public.products` has active rows (follow `specs/003-product-catalog/quickstart.md`)
-- [ ] T005 Create typed product access layer in `src/services/productService.ts` using generated DB types in `src/types/database.ts`
-- [ ] T006 Create product mapping helpers in `src/models/product.ts` (DB → UI view models)
+- [x] T004 Confirm Spec `001-supabase-core-schema` migration is applied and `public.products` has active rows (follow `specs/003-product-catalog/quickstart.md`)
+- [x] T005 Create typed product access layer in `src/services/productService.ts` using generated DB types in `src/types/database.ts`
+- [x] T006 Create product mapping helpers in `src/models/product.ts` (DB → UI view models)
 
 **Checkpoint**: Data access layer is ready and type-safe.
 
@@ -53,9 +53,9 @@ description: "Tasks for product catalog (browse/search/detail)"
 
 ### Implementation for User Story 1
 
-- [ ] T007 [US1] Add page route component in `src/pages/Products.tsx`
-- [ ] T008 [US1] Add loading/empty/error states in Spanish using i18n keys (no hardcoded strings) in `src/pages/Products.tsx`
-- [ ] T009 [US1] Render product cards with name, formatted COP price, and stock status in `src/pages/Products.tsx` (or extracted component under `src/components/`)
+- [x] T007 [US1] Add page route component in `src/pages/Products.tsx`
+- [x] T008 [US1] Add loading/empty/error states in Spanish using i18n keys (no hardcoded strings) in `src/pages/Products.tsx`
+- [x] T009 [US1] Render product cards with name, formatted COP price, and stock status in `src/pages/Products.tsx` (or extracted component under `src/components/`)
 
 **Checkpoint**: Catalog list works and is Spanish-first.
 
@@ -69,9 +69,9 @@ description: "Tasks for product catalog (browse/search/detail)"
 
 ### Implementation for User Story 2
 
-- [ ] T010 [US2] Add search input UI in `src/pages/Products.tsx` (Spanish labels via i18n)
-- [ ] T011 [US2] Implement debounced **client-side** filtering on the fetched list in `src/pages/Products.tsx`
-- [ ] T012 [US2] Implement “no results” UX state in Spanish via i18n in `src/pages/Products.tsx`
+- [x] T010 [US2] Add search input UI in `src/pages/Products.tsx` (Spanish labels via i18n)
+- [x] T011 [US2] Implement debounced **client-side** filtering on the fetched list in `src/pages/Products.tsx`
+- [x] T012 [US2] Implement "no results" UX state in Spanish via i18n in `src/pages/Products.tsx`
 
 ---
 
@@ -83,20 +83,20 @@ description: "Tasks for product catalog (browse/search/detail)"
 
 ### Implementation for User Story 3
 
-- [ ] T013 [US3] Add detail route page component in `src/pages/ProductDetail.tsx`
-- [ ] T014 [US3] Fetch product by id (typed) and render detail UI in `src/pages/ProductDetail.tsx`
-- [ ] T015 [US3] Handle not-found + error states in Spanish via i18n in `src/pages/ProductDetail.tsx`
-- [ ] T016 [US3] Add “Agregar al carrito” CTA placeholder (Spanish-first) in `src/pages/ProductDetail.tsx` (full cart wiring is Spec `004`)
+- [x] T013 [US3] Add detail route page component in `src/pages/ProductDetail.tsx`
+- [x] T014 [US3] Fetch product by id (typed) and render detail UI in `src/pages/ProductDetail.tsx`
+- [x] T015 [US3] Handle not-found + error states in Spanish via i18n in `src/pages/ProductDetail.tsx`
+- [x] T016 [US3] Add "Agregar al carrito" CTA placeholder (Spanish-first) in `src/pages/ProductDetail.tsx` (full cart wiring is Spec `004`)
 
 ---
 
 ## Phase N: Polish & Cross-Cutting Concerns
 
-- [ ] T017 Ensure there are no hardcoded English UX strings in `src/pages/Products.tsx` and `src/pages/ProductDetail.tsx` (Spanish-first via `t()`)
-- [ ] T018 Add basic performance guardrails (avoid large images; lazy load where applicable) in `src/pages/Products.tsx`
-- [ ] T019 Ensure COP formatting is consistent across catalog and detail in `src/models/product.ts`
-- [ ] T020 Validate Lighthouse mobile ≥ 90 for catalog and detail pages (Article IV gate)
-- [ ] T021 Run the feature quickstart checks in `specs/003-product-catalog/quickstart.md`
+- [x] T017 Ensure there are no hardcoded English UX strings in `src/pages/Products.tsx` and `src/pages/ProductDetail.tsx` (Spanish-first via `t()`)
+- [x] T018 Add basic performance guardrails (avoid large images; lazy load where applicable) in `src/pages/Products.tsx`
+- [x] T019 Ensure COP formatting is consistent across catalog and detail in `src/models/product.ts`
+- [ ] T020 Validate Lighthouse mobile ≥ 90 for catalog and detail pages (Article IV gate) - Manual validation required
+- [x] T021 Run the feature quickstart checks in `specs/003-product-catalog/quickstart.md` - Verified active products exist in DB
 
 ---
 
