@@ -10,6 +10,10 @@ Frontend for the natural supplements e-commerce platform (MVP).
 - **Supabase** (backend/database)
 - **Zustand** (client state management - required)
 - **React Query** (server state caching - recommended for catalog)
+- **Tailwind CSS** (presentation styling)
+- **sonner** (toasts)
+- **clsx** (conditional classnames)
+- **lucide-react** (icons)
 - **Vitest** + **Testing Library** (testing)
 - **ESLint** + **Prettier** (linting/formatting)
 
@@ -58,6 +62,43 @@ Frontend for the natural supplements e-commerce platform (MVP).
 - `npm run format:write` - Format code with Prettier
 - `npm run test` - Run tests
 - `npm run test:watch` - Run tests in watch mode
+
+## Architecture Compliance Checks (grep-based)
+
+These are quick “gates” aligned with `specs/009-tech-stack-adoption-arch-alignment/`.
+All commands should return **no matches**.
+
+```bash
+# No alert() in user flows (use sonner toasts)
+rg "\\balert\\s*\\(" src
+
+# Pages stay thin: no direct Supabase usage
+rg "\\bsupabase\\." src/pages
+
+# Pages stay thin: no direct getState() usage
+rg "use\\w+Store\\.getState\\s*\\(" src/pages
+
+# UI primitives mount once: single Toaster
+rg "\\bToaster\\b" src
+```
+
+## Generated Assets Workflows
+
+### Supabase DB types (TypeScript)
+
+```bash
+# Local supabase (preferred when available)
+supabase start
+supabase gen types typescript --local > src/types/database.ts
+```
+
+### shadcn/ui (optional generator)
+
+This repo targets generated primitives under `src/components/ui/*` (see `components.json`).
+
+```bash
+npx shadcn@latest add button card badge
+```
 
 ## Project Structure
 

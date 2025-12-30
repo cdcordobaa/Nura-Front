@@ -8,7 +8,7 @@ import { t } from "@/i18n";
 export function Products() {
   // Server state: fetched via React Query hook (calls productService internally)
   const { data: products = [], isLoading: loading, error: queryError } = useProducts();
-  
+
   // Client state: search query from Zustand store
   const { searchQuery, setSearchQuery } = useProductStore();
   const debouncedSearchQuery = useDebounce(searchQuery, 300);
@@ -27,25 +27,23 @@ export function Products() {
 
   if (loading) {
     return (
-      <div style={{ padding: "2rem", textAlign: "center" }}>
-        <p>{t("common.loading")}</p>
+      <div className="mx-auto max-w-6xl p-4 text-center">
+        <p className="text-sm text-[color:var(--text-1)]">{t("common.loading")}</p>
       </div>
     );
   }
 
   if (queryError) {
-    const errorMessage = queryError instanceof Error ? queryError.message : String(queryError);
+    const errorMessage =
+      queryError instanceof Error ? queryError.message : String(queryError);
     return (
-      <div style={{ padding: "2rem", textAlign: "center" }}>
-        <p>{t("catalog.errorState")}</p>
-        <p style={{ color: "#c33", marginTop: "0.5rem" }}>{errorMessage}</p>
+      <div className="mx-auto max-w-6xl p-4 text-center">
+        <p className="text-sm font-medium">{t("catalog.errorState")}</p>
+        <p className="mt-2 text-sm text-red-700">{errorMessage}</p>
         <button
+          type="button"
           onClick={() => window.location.reload()}
-          style={{
-            marginTop: "1rem",
-            padding: "0.5rem 1rem",
-            cursor: "pointer",
-          }}
+          className="mt-4 rounded-lg border border-border bg-background px-4 py-2 text-sm font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {t("catalog.retry")}
         </button>
@@ -54,8 +52,8 @@ export function Products() {
   }
 
   return (
-    <div style={{ padding: "1rem", maxWidth: "1200px", margin: "0 auto" }}>
-      <h1 style={{ marginBottom: "1.5rem" }}>{t("catalog.title")}</h1>
+    <div className="mx-auto max-w-6xl p-4">
+      <h1 className="mb-6 text-2xl font-semibold">{t("catalog.title")}</h1>
 
       {/* Search input */}
       <input
@@ -63,33 +61,20 @@ export function Products() {
         placeholder={t("catalog.searchPlaceholder")}
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
-        style={{
-          width: "100%",
-          padding: "0.75rem",
-          fontSize: "1rem",
-          border: "1px solid #ddd",
-          borderRadius: "4px",
-          marginBottom: "1.5rem",
-        }}
+        className="mb-6 w-full rounded-lg border border-border bg-background px-4 py-3 text-base placeholder:text-[color:var(--text-1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       />
 
       {/* Products grid */}
       {filteredProducts.length === 0 ? (
-        <div style={{ textAlign: "center", padding: "2rem" }}>
-          <p>
+        <div className="py-8 text-center">
+          <p className="text-sm text-[color:var(--text-1)]">
             {debouncedSearchQuery.trim()
               ? t("catalog.emptySearch")
               : t("catalog.emptyState")}
           </p>
         </div>
       ) : (
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
-            gap: "1rem",
-          }}
-        >
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {filteredProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
@@ -98,4 +83,3 @@ export function Products() {
     </div>
   );
 }
-

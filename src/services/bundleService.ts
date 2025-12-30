@@ -2,7 +2,6 @@ import { supabase } from "@/lib/supabase";
 import type { Database } from "@/types/database";
 
 type BundleRow = Database["public"]["Tables"]["bundles"]["Row"];
-type BundleProductRow = Database["public"]["Tables"]["bundle_products"]["Row"];
 
 /**
  * Bundle service for fetching bundles from Supabase.

@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { useEffect } from "react";
+import { Toaster } from "sonner";
 import { Home } from "@/pages/Home";
 import { Products } from "@/pages/Products";
 import { ProductDetail } from "@/pages/ProductDetail";
@@ -23,6 +24,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <Toaster richColors position="top-center" />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products />} />
@@ -31,7 +33,9 @@ function App() {
         <Route path="/bundles/:id" element={<BundleDetail />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/cart/:shortId" element={<PublicCart />} />
-        {isDev && <Route path="/dev/supabase-check" element={<DevSupabaseCheck />} />}
+        {isDev && (
+          <Route path="/dev/supabase-check" element={<DevSupabaseCheck />} />
+        )}
       </Routes>
     </BrowserRouter>
   );

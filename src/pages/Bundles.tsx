@@ -8,25 +8,23 @@ export function Bundles() {
 
   if (loading) {
     return (
-      <div style={{ padding: "2rem", textAlign: "center" }}>
-        <p>{t("common.loading")}</p>
+      <div className="mx-auto max-w-6xl p-4 text-center">
+        <p className="text-sm text-[color:var(--text-1)]">{t("common.loading")}</p>
       </div>
     );
   }
 
   if (queryError) {
-    const errorMessage = queryError instanceof Error ? queryError.message : String(queryError);
+    const errorMessage =
+      queryError instanceof Error ? queryError.message : String(queryError);
     return (
-      <div style={{ padding: "2rem", textAlign: "center" }}>
-        <p>{t("bundles.errorState")}</p>
-        <p style={{ color: "#c33", marginTop: "0.5rem" }}>{errorMessage}</p>
+      <div className="mx-auto max-w-6xl p-4 text-center">
+        <p className="text-sm font-medium">{t("bundles.errorState")}</p>
+        <p className="mt-2 text-sm text-red-700">{errorMessage}</p>
         <button
+          type="button"
           onClick={() => window.location.reload()}
-          style={{
-            marginTop: "1rem",
-            padding: "0.5rem 1rem",
-            cursor: "pointer",
-          }}
+          className="mt-4 rounded-lg border border-border bg-background px-4 py-2 text-sm font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {t("catalog.retry")}
         </button>
@@ -35,22 +33,16 @@ export function Bundles() {
   }
 
   return (
-    <div style={{ padding: "1rem", maxWidth: "1200px", margin: "0 auto" }}>
-      <h1 style={{ marginBottom: "1.5rem" }}>{t("bundles.title")}</h1>
+    <div className="mx-auto max-w-6xl p-4">
+      <h1 className="mb-6 text-2xl font-semibold">{t("bundles.title")}</h1>
 
       {/* Bundles grid */}
       {bundles.length === 0 ? (
-        <div style={{ textAlign: "center", padding: "2rem" }}>
-          <p>{t("bundles.emptyState")}</p>
+        <div className="py-8 text-center">
+          <p className="text-sm text-[color:var(--text-1)]">{t("bundles.emptyState")}</p>
         </div>
       ) : (
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
-            gap: "1rem",
-          }}
-        >
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {bundles.map((bundle) => (
             <BundleCard key={bundle.id} bundle={bundle} />
           ))}
@@ -59,4 +51,3 @@ export function Bundles() {
     </div>
   );
 }
-

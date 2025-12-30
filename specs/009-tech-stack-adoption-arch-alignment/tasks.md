@@ -60,6 +60,20 @@ description: "Tasks for adopting MVP-allowed UI libraries + P0 architecture alig
 - [ ] T006 Add explicit “layer mapping” notes to the feature README/spec (already in plan)
   - DoD: plan documents how repo folders map to 3-layer and 5-layer guides
 
+## Phase 0c — Generated assets (schema/types + UI)
+
+- [ ] T007 Add Supabase CLI + type generation workflow
+  - DoD: `supabase` CLI requirement is explicit (dev dependency OR documented external requirement)
+  - DoD: documented command generates `src/types/database.ts`
+  - DoD: `src/types/database.ts` matches latest migrations/RPC signatures
+- [ ] T008 Add shadcn/ui generation workflow
+  - DoD: `components.json` (or equivalent) exists and targets `src/components/ui/*`
+  - DoD: minimal generated components exist: Button/Card/Badge
+  - DoD: `src/lib/utils.ts` exists with `cn()` helper (clsx + tailwind-merge)
+- [ ] T009 Add Tailwind init workflow
+  - DoD: `tailwind.config.*` and `postcss.config.*` exist
+  - DoD: Tailwind directives exist in `src/styles/index.css`
+
 ## Phase 1 — P0 architecture alignment (Pages → Features)
 
 ### Cart

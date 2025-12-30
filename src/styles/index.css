@@ -1,17 +1,58 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Design tokens (source of truth per spec 009 / design-system.md) */
+    --color-primary: #2d1b4e;
+    --color-accent: #4ecdc4;
+
+    /* Surfaces/text (minimal, can evolve without touching data/state layers) */
+    --surface-0: #ffffff;
+    --surface-1: #f7f7fb;
+    --text-0: #111827;
+    --text-1: #4b5563;
+
+    --border: rgba(17, 24, 39, 0.14);
+    --ring: rgba(78, 205, 196, 0.45);
+    --glow-accent: rgba(78, 205, 196, 0.18);
+
+    --radius-lg: 0.75rem;
+  }
+
+  * {
+    @apply m-0 box-border p-0;
+  }
+
+  body {
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+    color: var(--text-0);
+    background-color: var(--surface-0);
+  }
+
+  #root {
+    min-height: 100vh;
+  }
 }
 
-body {
-  font-family: Inter, system-ui, -apple-system, sans-serif;
-  line-height: 1.5;
-  color: #333;
-  background-color: #fff;
-}
+@layer components {
+  /*
+   * Reusable interactive utility class
+   * Usage: <button class="interactive ...">
+   * Provides consistent focus-visible ring + subtle cyan glow on hover
+   */
+  .interactive {
+    @apply transition-shadow duration-200;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring;
+    @apply hover:shadow-lg hover:shadow-accent/20;
+  }
 
-#root {
-  min-height: 100vh;
+  /*
+   * Focus-only variant (no hover glow, useful for inputs)
+   */
+  .interactive-focus {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring;
+  }
 }
-

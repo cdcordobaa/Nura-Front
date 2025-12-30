@@ -66,6 +66,69 @@ To avoid scope creep, we start with a minimal, high-leverage set:
 Decision notes:
 - Toast UX is owned by `sonner`; shadcn toast components are optional. If we generate shadcn toast, it must still use Spanish-first copy from `t()`.
 
+## Generation Workflows (schema/types + UI assets) *(required for this spec)*
+
+This spec introduces tooling that generates **assets**, but we keep “domain models” hand-written:
+
+- **Generated assets (YES)**:
+  - Supabase **DB TypeScript types** (schema-derived)
+  - shadcn/ui **component source files** under `src/components/ui/*`
+  - Tailwind config files
+- **Generated domain models (NO)**:
+  - `src/models/*` stays hand-written (mapping + business/data rules) to preserve clarity and avoid coupling to generator output.
+
+### A) Supabase DB types generation (required for Type Safety)
+
+Goal: keep `src/types/database.ts` aligned with migrations/RPC signatures.
+
+Planned commands (choose one approach based on environment):
+
+1) **Local Supabase (preferred in local dev/CI with Docker)**
+
+```bash
+supabase start
+supabase gen types typescript --local > src/types/database.ts
+```
+
+2) **Remote project (if local Supabase isn’t used)**
+
+```bash
+supabase gen types typescript --project-id <PROJECT_REF> > src/types/database.ts
+```
+
+Notes:
+- Exact `<PROJECT_REF>` is an environment detail; do not hardcode it into specs/migrations.
+- This is the “data model generation” we want: DB schema → typed client surface.
+
+### B) shadcn/ui generation (component assets)
+
+shadcn generates/copies component source files into the repo.
+
+Planned commands:
+
+```bash
+npx shadcn@latest init
+npx shadcn@latest add button card badge
+```
+
+Optional (only if we decide to use the shadcn toast wrapper):
+
+```bash
+npx shadcn@latest add toast
+```
+
+### C) Tailwind config generation
+
+Planned commands:
+
+```bash
+npx tailwindcss init -p
+```
+
+Then wire tokens in:
+- `src/styles/index.css` (CSS variables + Tailwind directives)
+- `tailwind.config.*` (theme → CSS variables mapping; see appendix)
+
 ### Phase B — Optional (only if needed)
 
 ```bash

@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { z } from 'zod';
 import { cartService } from '@/services/cartService';
 import type { CartItem } from '@/models/cart';
 import type { Database } from '@/types/database';
@@ -49,6 +50,31 @@ interface CartStoreState {
 const STORAGE_KEY = 'nura-cart-store';
 const MAX_RETRIES = 3;
 const RETRY_DELAY_MS = 1000;
+
+const cartItemTypeSchema = z.enum(['product', 'bundle']);
+
+const persistedCartStateSchema = z.object({
+  shortId: z.string().min(1).nullable(),
+  localItems: z.array(
+    z.object({
+      itemType: cartItemTypeSchema,
+      itemId: z.string().min(1),
+      quantity: z.number().int().min(0).max(99),
+    })
+  ),
+  queue: z.array(
+    z.object({
+      id: z.string().min(1),
+      type: z.literal('set_quantity'),
+      shortId: z.string(),
+      itemType: cartItemTypeSchema,
+      itemId: z.string().min(1),
+      quantity: z.number().int().min(0).max(99),
+      retries: z.number().int().min(0),
+      timestamp: z.number(),
+    })
+  ),
+});
 
 /**
  * Generate unique operation ID.
@@ -380,6 +406,13 @@ export const useCartStore = create<CartStoreState>()(
         localItems: state.localItems,
         queue: state.queue,
       }),
+      merge: (persistedState, currentState) => {
+        const parsed = persistedCartStateSchema.safeParse(persistedState);
+        if (!parsed.success) {
+          return currentState;
+        }
+        return { ...currentState, ...parsed.data };
+      },
     }
   )
 );
