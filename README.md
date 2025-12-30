@@ -1,0 +1,90 @@
+# Nura Frontend
+
+Frontend for the natural supplements e-commerce platform (MVP).
+
+## Tech Stack
+
+- **React 18** + **TypeScript**
+- **Vite** (build tool)
+- **React Router** (routing)
+- **Supabase** (backend/database)
+- **Vitest** + **Testing Library** (testing)
+- **ESLint** + **Prettier** (linting/formatting)
+
+## Prerequisites
+
+- Node.js 18+ and npm
+- Supabase project configured (see `specs/001-supabase-core-schema/`)
+
+## Initial Setup
+
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+2. **Configure environment variables:**
+   ```bash
+   cp .env.example .env
+   ```
+   
+   Edit `.env` and add your Supabase credentials:
+   ```
+   VITE_SUPABASE_URL=https://your-project-ref.supabase.co
+   VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your-publishable-key-here
+   ```
+   
+   Note: We use publishable keys (modern) instead of legacy anon keys.
+
+3. **Start development server:**
+   ```bash
+   npm run dev
+   ```
+
+4. **Verify Supabase connectivity (dev only):**
+   - Navigate to `http://localhost:5173/dev/supabase-check`
+   - Click "Test Create Cart"
+   - You should see a 6-character `short_id`
+
+## Available Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
+- `npm run lint` - Run ESLint
+- `npm run format` - Check formatting with Prettier
+- `npm run format:write` - Format code with Prettier
+- `npm run test` - Run tests
+- `npm run test:watch` - Run tests in watch mode
+
+## Project Structure
+
+```
+src/
+├── components/     # React components (atoms, molecules, features)
+├── pages/          # Pages/routes
+├── lib/            # Clients/configuration (Supabase, etc.)
+├── stores/         # Zustand stores (future)
+├── hooks/          # Custom hooks
+├── services/       # API/Supabase calls
+├── models/         # Data transformers
+├── utils/          # Pure utilities
+├── styles/         # Global styles
+├── test/           # Test configuration
+├── i18n/           # Internationalization
+└── types/          # TypeScript types (database types)
+```
+
+## Conventions
+
+- **TypeScript-first**: No `.js` files in project code
+- **No authentication**: MVP does not include login/signup (Article IX)
+- **Type-safe**: No `any` in boundaries (Article VI)
+
+## Next Steps
+
+See `specs/` for upcoming features:
+- Spec 003: Product Catalog
+- Spec 004: Cart MVP Sync
+- Spec 005: Public Cart + WhatsApp Checkout
+

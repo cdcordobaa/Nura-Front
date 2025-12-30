@@ -32,19 +32,19 @@ description: "Tasks for frontend project scaffold (Vite + React + TypeScript)"
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-- [ ] T001 Ensure project uses a typed-by-default setup (TypeScript config) in `tsconfig.json`
-- [ ] T002 Create environment template for Supabase keys in `.env.example`
-- [ ] T003 [P] Establish baseline folder structure per plan under `src/` (create `src/lib`, `src/pages`, `src/components`, etc.)
+- [x] T001 Ensure project uses a typed-by-default setup (TypeScript config) in `tsconfig.json`
+- [x] T002 Create environment template for Supabase keys in `.env.example`
+- [x] T003 [P] Establish baseline folder structure per plan under `src/` (create `src/lib`, `src/pages`, `src/components`, etc.)
 
 ---
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-- [ ] T004 Configure lint + format tooling (ESLint/Prettier) and scripts in `package.json`
-- [ ] T005 Configure test tooling baseline (Vitest + Testing Library) and setup file in `src/test/` or equivalent
-- [ ] T006 Configure minimal routing shell and placeholder routes in `src/pages/` (Spanish-first strings)
-- [ ] T007 Configure typed Supabase client wrapper in `src/lib/supabase.ts` (no auth helpers)
-- [ ] T007b Configure centralized UX strings (Spanish-first) using `src/i18n/` (see Spec `007-i18n-strings`)
+- [x] T004 Configure lint + format tooling (ESLint/Prettier) and scripts in `package.json`
+- [x] T005 Configure test tooling baseline (Vitest + Testing Library) and setup file in `src/test/` or equivalent
+- [x] T006 Configure minimal routing shell and placeholder routes in `src/pages/` (Spanish-first strings)
+- [x] T007 Configure typed Supabase client wrapper in `src/lib/supabase.ts` (no auth helpers)
+- [x] T007b Configure centralized UX strings (Spanish-first) using `src/i18n/` (see Spec `007-i18n-strings`)
 
 **Checkpoint**: Foundation ready — dev server runs, routing works, and Supabase connectivity is wired (no auth).
 
@@ -58,8 +58,8 @@ description: "Tasks for frontend project scaffold (Vite + React + TypeScript)"
 
 ### Implementation for User Story 1
 
-- [ ] T008 [US1] Add a dev-only page/component in `src/pages/DevSupabaseCheck.tsx` to call a public RPC (e.g., create cart) and render the result
-- [ ] T009 [US1] Verify no auth helpers or login UI exists in codebase (Article IX gate)
+- [x] T008 [US1] Add a dev-only page/component in `src/pages/DevSupabaseCheck.tsx` to call a public RPC (e.g., create cart) and render the result
+- [x] T009 [US1] Verify no auth helpers or login UI exists in codebase (Article IX gate)
 
 **Checkpoint**: The project runs locally and can hit Supabase public endpoints.
 
