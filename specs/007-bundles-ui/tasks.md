@@ -5,7 +5,7 @@ description: "Tasks for bundles UI"
 
 # Tasks: Bundles UI (List + Detail + Add to Cart)
 
-**Input**: `specs/006-bundles-ui/spec.md`, `specs/006-bundles-ui/plan.md`
+**Input**: `specs/007-bundles-ui/spec.md`, `specs/007-bundles-ui/plan.md`
 
 ## Phase 1: Data access
 

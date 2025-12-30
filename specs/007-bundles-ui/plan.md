@@ -1,6 +1,6 @@
 # Implementation Plan: Bundles UI (List + Detail + Add to Cart)
 
-**Branch**: `006-bundles-ui` | **Date**: 2025-12-30 | **Spec**: `specs/006-bundles-ui/spec.md`
+**Branch**: `007-bundles-ui` | **Date**: 2025-12-30 | **Spec**: `specs/007-bundles-ui/spec.md`
 
 ## Summary
 

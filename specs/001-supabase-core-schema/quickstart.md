@@ -117,7 +117,8 @@ You should see the new `unit_price_cents` and `line_total_cents`.
 
 - Implement frontend scaffold (Spec `002`)
 - Implement product catalog (Spec `003`)
-- Implement cart store + sync (Spec `004`)
-- Implement public cart page + WhatsApp link (Spec `005`)
+- Implement foundation reconciliation (Spec `004`)
+- Implement cart store + sync (Spec `005`)
+- Implement public cart page + WhatsApp link (Spec `006`)
 
 

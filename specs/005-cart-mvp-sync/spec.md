@@ -1,6 +1,6 @@
 # Feature Specification: Cart MVP (Zustand + localStorage + Supabase sync)
 
-**Feature Branch**: `004-cart-mvp-sync`  
+**Feature Branch**: `005-cart-mvp-sync`  
 **Created**: 2025-12-30  
 **Status**: Draft  
 **Input**: User description: "Phase 4 cart, spliced to match live pricing + anonymous carts + offline-safe queue."

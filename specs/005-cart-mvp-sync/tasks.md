@@ -5,7 +5,7 @@ description: "Tasks for cart MVP store + sync (Zustand + localStorage + Supabase
 
 # Tasks: Cart MVP (Zustand + localStorage + Supabase sync)
 
-**Input**: `specs/004-cart-mvp-sync/spec.md`, `specs/004-cart-mvp-sync/plan.md`
+**Input**: `specs/005-cart-mvp-sync/spec.md`, `specs/005-cart-mvp-sync/plan.md`
 
 ## Phase 1: Store + persistence
 

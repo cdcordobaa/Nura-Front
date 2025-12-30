@@ -5,7 +5,7 @@ description: "Tasks for public cart page + WhatsApp checkout"
 
 # Tasks: Public Cart Page + WhatsApp Checkout (MVP)
 
-**Input**: `specs/005-public-cart-whatsapp-checkout/spec.md`, `specs/005-public-cart-whatsapp-checkout/plan.md`
+**Input**: `specs/006-public-cart-whatsapp-checkout/spec.md`, `specs/006-public-cart-whatsapp-checkout/plan.md`
 
 ## Phase 1: Public cart page
 

@@ -1,6 +1,6 @@
 # Feature Specification: Public Cart Page + WhatsApp Checkout (MVP)
 
-**Feature Branch**: `005-public-cart-whatsapp-checkout`  
+**Feature Branch**: `006-public-cart-whatsapp-checkout`  
 **Created**: 2025-12-30  
 **Status**: Draft  
 **Input**: User description: "Cart MVP + WhatsApp checkout + public cart page (spliced to constitution)."
@@ -16,7 +16,7 @@ In MVP:
 ## Prerequisites
 
 - DB schema + RPC from `specs/001-supabase-core-schema/`
-- Cart store + sync from `specs/004-cart-mvp-sync/`
+- Cart store + sync from `specs/005-cart-mvp-sync/`
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -57,6 +57,9 @@ Como usuario, quiero presionar “Finalizar por WhatsApp” para abrir un chat c
 - **FR-002**: Datos MUST venir de `get_cart_public(short_id)` (live pricing).
 - **FR-003**: Checkout MUST ser solo `wa.me` (sin forms) (Article V).
 - **FR-004**: Mensaje MUST estar en español (Colombia) e incluir link al carrito (Article X).
+- **FR-005**: Implementation MUST follow repo standards:
+  - Layered architecture: `docs/standards/front-architecture.md`
+  - Separation of concerns: `docs/standards/separation-of-concerns.md`
 
 ## WhatsApp Message Format (Colombian Spanish)
 

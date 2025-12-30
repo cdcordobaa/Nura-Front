@@ -86,7 +86,7 @@ description: "Tasks for product catalog (browse/search/detail)"
 - [x] T013 [US3] Add detail route page component in `src/pages/ProductDetail.tsx`
 - [x] T014 [US3] Fetch product by id (typed) and render detail UI in `src/pages/ProductDetail.tsx`
 - [x] T015 [US3] Handle not-found + error states in Spanish via i18n in `src/pages/ProductDetail.tsx`
-- [x] T016 [US3] Add "Agregar al carrito" CTA placeholder (Spanish-first) in `src/pages/ProductDetail.tsx` (full cart wiring is Spec `004`)
+- [x] T016 [US3] Add "Agregar al carrito" CTA placeholder (Spanish-first) in `src/pages/ProductDetail.tsx` (full cart wiring is Spec `005`)
 
 ---
 

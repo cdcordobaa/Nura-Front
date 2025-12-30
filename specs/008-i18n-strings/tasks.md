@@ -5,7 +5,7 @@ description: "Tasks for i18n strings (Spanish-first)"
 
 # Tasks: i18n Strings (Spanish-first)
 
-**Input**: Design documents from `/specs/007-i18n-strings/`  
+**Input**: Design documents from `/specs/008-i18n-strings/`  
 **Prerequisites**: plan.md (required), spec.md (required for user stories)
 
 ## Progress Tracking (Required)

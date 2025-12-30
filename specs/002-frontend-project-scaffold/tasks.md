@@ -44,7 +44,7 @@ description: "Tasks for frontend project scaffold (Vite + React + TypeScript)"
 - [x] T005 Configure test tooling baseline (Vitest + Testing Library) and setup file in `src/test/` or equivalent
 - [x] T006 Configure minimal routing shell and placeholder routes in `src/pages/` (Spanish-first strings)
 - [x] T007 Configure typed Supabase client wrapper in `src/lib/supabase.ts` (no auth helpers)
-- [x] T007b Configure centralized UX strings (Spanish-first) using `src/i18n/` (see Spec `007-i18n-strings`)
+- [x] T007b Configure centralized UX strings (Spanish-first) using `src/i18n/` (see Spec `008-i18n-strings`)
 
 **Checkpoint**: Foundation ready — dev server runs, routing works, and Supabase connectivity is wired (no auth).
 
@@ -62,5 +62,16 @@ description: "Tasks for frontend project scaffold (Vite + React + TypeScript)"
 - [x] T009 [US1] Verify no auth helpers or login UI exists in codebase (Article IX gate)
 
 **Checkpoint**: The project runs locally and can hit Supabase public endpoints.
+
+---
+
+## Phase 4: Standards Alignment (Architecture + Tech Stack) (BLOCKING FOR FUTURE FEATURES)
+
+**Purpose**: Ensure the repo matches `docs/standards/*` before building more features.
+
+- [ ] T010 Add required state management dependency (Zustand) to `package.json` (see `docs/standards/tech-stack.md`)
+- [ ] T011 Add recommended server-state dependency (React Query) to `package.json` (see `docs/standards/tech-stack.md`)
+- [ ] T012 Create domain store placeholders under `src/stores/` (e.g., `src/stores/useProductStore.ts`, `src/stores/useCartStore.ts`, `src/stores/useUIStore.ts`) per `docs/standards/front-architecture.md`
+- [ ] T013 Add a short internal doc note in `README.md` that we follow layered architecture (Presentation → State → Service → Model → Utility) and enforce separation-of-concerns (link to `docs/standards/front-architecture.md`)
 
 

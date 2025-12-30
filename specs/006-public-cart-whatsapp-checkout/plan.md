@@ -1,6 +1,6 @@
 # Implementation Plan: Public Cart Page + WhatsApp Checkout (MVP)
 
-**Branch**: `005-public-cart-whatsapp-checkout` | **Date**: 2025-12-30 | **Spec**: `specs/005-public-cart-whatsapp-checkout/spec.md`
+**Branch**: `006-public-cart-whatsapp-checkout` | **Date**: 2025-12-30 | **Spec**: `specs/006-public-cart-whatsapp-checkout/spec.md`
 
 ## Summary
 

@@ -1,7 +1,7 @@
 # Implementation Plan: i18n Strings (Spanish-first)
 
-**Branch**: `007-i18n-strings` | **Date**: 2025-12-30 | **Spec**: `specs/007-i18n-strings/spec.md`
-**Input**: Feature specification from `/specs/007-i18n-strings/spec.md`
+**Branch**: `008-i18n-strings` | **Date**: 2025-12-30 | **Spec**: `specs/008-i18n-strings/spec.md`
+**Input**: Feature specification from `/specs/008-i18n-strings/spec.md`
 
 ## Summary
 

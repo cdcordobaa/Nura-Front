@@ -70,6 +70,9 @@ As a shopper, I want to open a product detail page to see description and images
 - **FR-002**: All user-facing UX strings MUST be Colombian Spanish and must be sourced from the i18n dictionary (Constitution Article X).
 - **FR-003**: Prices MUST be displayed in COP using `es-CO` formatting (see `docs/standards/i18n-currency.md`).
 - **FR-004**: Only active products MUST be shown (DB enforces this via RLS; UI must not rely on hidden filtering alone).
+- **FR-005**: Implementation MUST follow the repo’s architecture and separation-of-concerns standards:
+  - Layered architecture (Presentation → State → Service → Model → Utility) per `docs/standards/front-architecture.md`
+  - No “god components”: UI must not perform direct data fetching or business rules per `docs/standards/separation-of-concerns.md`
 
 ### Key Entities *(include if feature involves data)*
 

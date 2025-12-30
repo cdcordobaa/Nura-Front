@@ -12,6 +12,11 @@ Scaffold the frontend project foundation to unblock implementation, while enforc
 - A minimal routing shell
 - Baseline lint/format/test tooling
 
+This scaffold MUST align with the repo standards:
+- `docs/standards/front-architecture.md`
+- `docs/standards/separation-of-concerns.md`
+- `docs/standards/tech-stack.md`
+
 ## Technical Context
 
 **Language/Version**: TypeScript (version per repo toolchain)  

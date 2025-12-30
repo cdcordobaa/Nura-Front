@@ -1,6 +1,6 @@
 # Feature Specification: i18n Strings (Spanish-first)
 
-**Feature Branch**: `007-i18n-strings`  
+**Feature Branch**: `008-i18n-strings`  
 **Created**: 2025-12-30  
 **Status**: Draft  
 **Input**: User description: "Implement i18n for strings so text management is easier."
@@ -35,6 +35,7 @@ Como desarrollador, quiero definir y reutilizar todas las strings de UX desde un
 - **FR-002**: El sistema MUST ser type-safe: las keys válidas se derivan del diccionario (sin `any`) (Article VI).
 - **FR-003**: Todas las strings MUST ser Colombian Spanish (Article X).
 - **FR-004**: El sistema SHOULD soportar interpolación simple de variables (ej. `{cantidad}`).
+- **FR-005**: Implementation MUST follow separation-of-concerns: i18n belongs to Utility/Data layers and must not introduce business logic into UI components (see `docs/standards/separation-of-concerns.md`).
 
 ### Key Entities *(include if feature involves data)*
 
