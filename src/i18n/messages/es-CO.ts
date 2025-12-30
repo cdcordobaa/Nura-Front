@@ -1,8 +1,11 @@
 export const esCO = {
   common: {
     appName: "Nura",
-    loading: "Loading…",
-    errorGeneric: "An error occurred. Please try again.",
+    loading: "Cargando…",
+    errorGeneric: "Ocurrió un error. Intenta de nuevo.",
+  },
+  home: {
+    welcome: "Bienvenido a Nura",
   },
 } as const;
 

@@ -4,7 +4,7 @@ export function Home() {
   return (
     <div>
       <h1>{t("common.appName")}</h1>
-      <p>Welcome to Nura</p>
+      <p>{t("home.welcome")}</p>
     </div>
   );
 }

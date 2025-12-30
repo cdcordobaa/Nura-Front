@@ -1,59 +1,85 @@
-# Feature Specification: Product Catalog (Browse, Search, Detail)
+# Feature Specification: Product Catalog
 
 **Feature Branch**: `003-product-catalog`  
 **Created**: 2025-12-30  
 **Status**: Draft  
-**Input**: User description: "Phase 3 product catalog feature (spliced)."
+**Input**: User description: "Product catalog: browse + search + product detail."
 
 ## Dependencies / Prerequisites
 
-- Requires schema from `specs/001-supabase-core-schema/` applied (products readable publicly).
-- Requires frontend scaffold from `specs/002-frontend-project-scaffold/`.
+- Supabase schema from `specs/001-supabase-core-schema/` is applied (public reads for active products).
+- Frontend scaffold from `specs/002-frontend-project-scaffold/` exists (routing + Supabase client + i18n).
 
 ## User Scenarios & Testing *(mandatory)*
 
-### User Story 1 - Ver catálogo de productos (Priority: P1)
+### User Story 1 - Browse product catalog (Priority: P1)
 
-Como usuario, quiero ver un listado de productos con precio y disponibilidad para decidir qué comprar.
+As a shopper, I want to browse a list of active products with current pricing and availability so I can decide what to buy.
 
-**Independent Test**: Con 3 productos activos, `/productos` lista items con precio en COP.
+**Why this priority**: This is the main entry point of the store and unlocks cart adoption.
+
+**Independent Test**: With 3 seeded active products, visiting `/products` shows a list with COP pricing and stock status.
 
 **Acceptance Scenarios**:
 
-1. **Given** productos activos, **When** abro `/productos`, **Then** veo cards con nombre, precio COP y estado (disponible / agotado).
-2. **Given** un producto inactivo, **When** abro `/productos`, **Then** no aparece.
+1. **Given** active products exist, **When** I open `/products`, **Then** I see product cards with name, COP price, and availability status.
+2. **Given** a product is inactive, **When** I open `/products`, **Then** it does not appear.
 
 ---
 
-### User Story 2 - Buscar productos (Priority: P2)
+### User Story 2 - Search products (Priority: P2)
 
-Como usuario, quiero buscar por nombre/tags para encontrar rápido un producto.
+As a shopper, I want to search products by name/tags to find items quickly.
 
-**Independent Test**: Escribir “melatonina” filtra resultados.
+**Why this priority**: Search reduces friction and improves product discovery on mobile.
+
+**Independent Test**: Typing `melatonina` filters results to matching products.
+
+**Acceptance Scenarios**:
+
+1. **Given** products exist, **When** I search by a query, **Then** only matching products are shown.
+2. **Given** no products match, **When** I search, **Then** I see an empty state message in Colombian Spanish (via i18n).
 
 ---
 
-### User Story 3 - Ver detalle de producto (Priority: P2)
+### User Story 3 - View product detail (Priority: P2)
 
-Como usuario, quiero abrir el detalle del producto para ver descripción e imágenes y agregarlo al carrito.
+As a shopper, I want to open a product detail page to see description and images before adding it to cart.
 
-**Independent Test**: `/producto/:id` muestra información y botón “Agregar al carrito”.
+**Why this priority**: Detail pages increase trust and conversion.
+
+**Independent Test**: Opening `/products/:id` renders a product detail view and a clear “Agregar al carrito” CTA (Spanish-first).
+
+**Acceptance Scenarios**:
+
+1. **Given** a valid product id, **When** I open `/products/:id`, **Then** I see product name, description, images, price, and CTA.
+2. **Given** an invalid id, **When** I open `/products/:id`, **Then** I see a not-found state in Spanish.
 
 ---
 
 ### Edge Cases
 
-- Sin resultados: estado vacío en español.
-- Error de red: estado de error con retry.
+- Network error: show an error state with retry (Spanish-first).
+- Empty results: show a clear empty state (Spanish-first).
 
 ## Requirements *(mandatory)*
 
-- **FR-001**: Catálogo MUST leer productos desde Supabase con type safety.
-- **FR-002**: Todas las strings visibles MUST ser español (Colombia).
-- **FR-003**: Precios MUST mostrarse en COP sin decimales (es-CO).
+### Functional Requirements
+
+- **FR-001**: The catalog MUST query products from Supabase with full type safety (Constitution Article VI).
+- **FR-002**: All user-facing UX strings MUST be Colombian Spanish and must be sourced from the i18n dictionary (Constitution Article X).
+- **FR-003**: Prices MUST be displayed in COP using `es-CO` formatting (see `docs/standards/i18n-currency.md`).
+- **FR-004**: Only active products MUST be shown (DB enforces this via RLS; UI must not rely on hidden filtering alone).
+
+### Key Entities *(include if feature involves data)*
+
+- **Product**: Product from Supabase catalog with current `price_cents`, `stock`, and `is_active`.
+- **Search query**: User-entered string to filter products.
 
 ## Success Criteria *(mandatory)*
 
-- **SC-001**: Un usuario puede encontrar un producto y navegar al detalle desde móvil.
+### Measurable Outcomes
+
+- **SC-001**: A mobile user can browse products and open a product detail page successfully.
 
 
