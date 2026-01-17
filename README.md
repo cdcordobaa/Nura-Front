@@ -153,9 +153,16 @@ For detailed architecture guidance, see:
 
 Before deployment, ensure:
 
-- **Mobile Lighthouse**: ≥ 90 (target)
+- **Mobile Lighthouse**: ≥ 90 (target) — **Required gate per Article IV**
 - **Mobile baseline**: Verify key flows on 375px viewport
+- **How to verify**: 
+  1. Build production bundle: `npm run build`
+  2. Preview locally: `npm run preview`
+  3. Open Chrome DevTools → Lighthouse → Mobile → Run audit
+  4. Verify score ≥ 90 before merging/deploying
 - Reference: [`docs/standards/performance.md`](docs/standards/performance.md)
+
+**Note**: This is a manual gate (T080 from spec 009). Record evidence (score + date) in PR notes.
 
 ## Next Steps
 
