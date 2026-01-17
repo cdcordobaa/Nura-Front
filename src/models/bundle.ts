@@ -60,3 +60,4 @@ export function mapBundleToDetail(bundle: BundleRow): BundleDetail {
 }
 
 
+

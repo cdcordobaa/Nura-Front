@@ -4,31 +4,35 @@ This document defines the exact design tokens and UI rules for the “Galactic M
 
 ## Colors (tokens)
 
-- **Primary purple**: `#2d1b4e`
-- **Primary cyan**: `#4ecdc4`
+- **Primary Green**: `#2F4F4F` (Vegetal / Deep Green)
+- **Secondary Green**: `#4A7C59` (Medium Green)
+- **Accent Lavender**: `#DCD6F7` (Soft Purple)
+- **Background Cream**: `#FDFCF8` (Soft Warm White)
 
 Guidelines:
-- Category colors are **accents only** (borders, small chips, icons). Do **not** use category colors as page backgrounds.
-- Prefer dark surfaces with luminous accents; keep text contrast accessible.
+- **Primary**: Use for main CTAs and Headers.
+- **Accent**: Use for active states, highlights, and "glow" effects.
+- **Backgrounds**: Use `surface-0` (Cream) for pages and `surface-1` (White) for cards to create depth.
 
 ## Typography
 
-- **Headings**: Space Grotesk
-- **Body**: Inter
+- **Headings**: Serif or Rounded Sans (e.g., Merriweather, Outfit).
+- **Body**: Clean Sans (Inter).
 
 Guidelines:
-- Headings should feel “sci‑fi organic” (tight, geometric) but remain readable on 375px screens.
-- Body copy prioritizes clarity and scanning.
+- Text should be `text-0` (Dark Grey) for readability, avoiding harsh pure black.
+- Use `text-1` for secondary information.
 
-## Interaction / Glow
+## Interaction / Soft UI
 
 Guidelines:
-- Interactive elements (buttons, cards, selectable tiles) should have a subtle bioluminescent glow on hover/press/focus.
-- Focus states must be visible on mobile and keyboard navigation.
+- **Rounded Corners**: Use `rounded-xl` (16px) or `rounded-2xl` for cards; `rounded-full` for small buttons/pills.
+- **Shadows**: Use soft, diffused shadows (`shadow-sm`, `shadow-md`) rather than sharp borders.
+- **Glassmorphism**: Use translucent backgrounds (`bg-white/80` + `backdrop-blur`) for sticky elements like headers or cart drawers.
 
-Token suggestions (implementation may vary, must be consistent across the app):
-- Glow color: cyan-tinted (derived from `#4ecdc4`)
-- Use layered shadows rather than heavy blurs to preserve performance.
+Token suggestions:
+- Glow color: Lavender-tinted (`rgba(220, 214, 247, 0.5)`)
+- Focus rings: Subtle Green ring.
 
 ## Layout & Mobile
 

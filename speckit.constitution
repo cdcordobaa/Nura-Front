@@ -117,15 +117,15 @@ State management MUST follow `docs/standards/state-management.md` (Zustand, pers
 
 ---
 
-## Article VIII: Galactic Mushroom Aesthetic
+## Article VIII: Natural Wellness Aesthetic
 
 **All UI components MUST adhere to the defined design system.**
 
-Visual design MUST follow `docs/standards/design-system.md`.
+Visual design MUST follow `docs/standards/design-system.md` and the "Natural Wellness" visual specification.
 
-*Rationale:* Consistent aesthetic builds brand recognition and trust.
+*Rationale:* Consistent aesthetic builds brand recognition and trust; Natural Wellness aligns with the health-focused product line.
 
-**Validation Gate:** Design review required; tokens/typography must match the design system standard.
+**Validation Gate:** Design review required; tokens/typography must match the Natural Wellness standard.
 
 ---
 

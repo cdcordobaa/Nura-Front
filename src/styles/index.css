@@ -4,21 +4,26 @@
 
 @layer base {
   :root {
-    /* Design tokens (source of truth per spec 009 / design-system.md) */
-    --color-primary: #2d1b4e;
-    --color-accent: #4ecdc4;
+    /* Design tokens (Natural Wellness - "NutriBundles" aesthetic) */
+    --color-primary: #2F4F4F; /* Deep Green (Vegetal) */
+    --color-accent: #DCD6F7; /* Soft Lavender */
+    --color-secondary: #4A7C59; /* Medium Green */
 
-    /* Surfaces/text (minimal, can evolve without touching data/state layers) */
-    --surface-0: #ffffff;
-    --surface-1: #f7f7fb;
-    --text-0: #111827;
-    --text-1: #4b5563;
+    /* Surfaces/text */
+    --surface-0: #FDFCF8; /* Soft Cream */
+    --surface-1: #FFFFFF; /* Pure White (Cards) */
+    --surface-2: #F0F4EF; /* Pale Green tint (Backgrounds) */
+    
+    --text-0: #1F2937; /* Dark Grey (Primary Text) */
+    --text-1: #4B5563; /* Medium Grey (Secondary Text) */
+    --text-2: #9CA3AF; /* Light Grey (Placeholder/Muted) */
 
-    --border: rgba(17, 24, 39, 0.14);
-    --ring: rgba(78, 205, 196, 0.45);
-    --glow-accent: rgba(78, 205, 196, 0.18);
+    --border: rgba(47, 79, 79, 0.1); /* Subtle Green border */
+    --ring: rgba(47, 79, 79, 0.2); /* Focus ring */
+    --glow-accent: rgba(220, 214, 247, 0.5); /* Lavender glow */
 
-    --radius-lg: 0.75rem;
+    --radius-lg: 1rem; /* 16px - Soft rounded */
+    --radius-xl: 1.5rem; /* 24px - Pill shape */
   }
 
   * {
