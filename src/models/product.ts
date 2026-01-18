@@ -10,6 +10,7 @@ export interface ProductListItem {
   priceDisplay: string;
   availability: "in_stock" | "out_of_stock";
   stock: number;
+  category: string | null;
 }
 
 export interface ProductDetail extends ProductListItem {
@@ -39,6 +40,7 @@ export function mapProductToListItem(product: ProductRow): ProductListItem {
     priceDisplay: formatCOPPrice(product.price_cents),
     availability: product.stock > 0 ? "in_stock" : "out_of_stock",
     stock: product.stock,
+    category: product.category,
   };
 }
 
@@ -53,6 +55,7 @@ export function mapProductToDetail(product: ProductRow): ProductDetail {
     priceDisplay: formatCOPPrice(product.price_cents),
     availability: product.stock > 0 ? "in_stock" : "out_of_stock",
     stock: product.stock,
+    category: product.category,
     description: product.description,
     images: product.images ?? [],
     tags: product.tags ?? [],

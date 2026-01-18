@@ -24,7 +24,13 @@ export function CartFeature() {
   const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER || "573001234567";
   const appOrigin = import.meta.env.VITE_APP_ORIGIN || window.location.origin;
   const whatsappUrl = shortId
-    ? generateCartWhatsAppUrl(shortId, whatsappNumber, appOrigin)
+    ? generateCartWhatsAppUrl(
+      shortId,
+      whatsappNumber,
+      appOrigin,
+      cartData?.lines ?? [],
+      cartData?.totalDisplay ?? ""
+    )
     : "#";
 
   if (isLoading) {

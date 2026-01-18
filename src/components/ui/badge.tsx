@@ -8,8 +8,11 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-muted text-foreground",
-        accent: "border-[color:var(--color-accent)] text-foreground",
+        default: "bg-surface-2 text-text-1",
+        secondary: "bg-surface-0 border-transparent text-text-2 hover:bg-surface-2/80",
+        destructive: "border-transparent bg-red-50 text-red-700 hover:bg-red-100/80",
+        outline: "text-foreground",
+        accent: "border-transparent bg-accent/30 text-primary hover:bg-accent/40",
       },
     },
     defaultVariants: {
@@ -20,7 +23,7 @@ const badgeVariants = cva(
 
 export interface BadgeProps
   extends React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof badgeVariants> {}
+  VariantProps<typeof badgeVariants> { }
 
 export function Badge({ className, variant, ...props }: BadgeProps) {
   return <div className={cn(badgeVariants({ variant }), className)} {...props} />;

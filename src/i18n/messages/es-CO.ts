@@ -47,7 +47,9 @@ export const esCO = {
     includes: "Este paquete incluye",
   },
   whatsapp: {
-    messageTemplate: "Hola Nura, quiero hacer un pedido.\n\nLink del carrito: {cartLink}\n\n¿Me confirmas disponibilidad y el total final?\n",
+    messageTemplate: "Hola Nura, quiero hacer un pedido.\n\n{summary}\n\nLink del carrito: {cartLink}\n\n¿Me confirmas disponibilidad y el total final?\n",
+    summaryTitle: "Resumen del pedido:",
+    total: "Total:",
   },
   dev: {
     supabaseCheckTitle: "Verificación de Supabase (Solo Desarrollo)",

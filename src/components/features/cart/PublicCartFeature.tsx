@@ -59,7 +59,13 @@ export function PublicCartFeature({ shortId }: { shortId: string | undefined }) 
   const { lines, totalDisplay, hasUnavailableItems } = cartData;
   const whatsappUrl =
     safeShortId && whatsappNumber
-      ? generateCartWhatsAppUrl(safeShortId, whatsappNumber, appOrigin)
+      ? generateCartWhatsAppUrl(
+        safeShortId,
+        whatsappNumber,
+        appOrigin,
+        lines ?? [],
+        totalDisplay ?? ""
+      )
       : "#";
 
   return (

@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { ShoppingCart } from "lucide-react";
 
 import { useCartStore } from "@/stores/useCartStore";
-import { t } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
@@ -38,14 +37,13 @@ export function Home() {
               Enfoca, relaja y equilibra. Suplementos premium para tus rutinas diarias.
             </p>
 
-            {/* Search Bar (Visual) */}
-            <div className="relative max-w-md">
-              <input
-                type="text"
-                placeholder="Buscar suplementos, bundles, ingredientes..."
-                className="w-full rounded-full border-none bg-white py-3 pl-12 pr-4 shadow-sm placeholder:text-text-2 focus:ring-2 focus:ring-accent"
-              />
-              <span className="absolute left-4 top-3.5 text-text-2">🔍</span>
+            {/* Primary CTA */}
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center lg:justify-start">
+              <Link to="/products">
+                <Button size="lg" className="rounded-full bg-primary px-8 text-lg font-semibold text-white hover:bg-primary/90 hover:shadow-lg">
+                  Ver Catálogo
+                </Button>
+              </Link>
             </div>
           </div>
         </section>

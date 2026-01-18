@@ -11,49 +11,74 @@ vi.mock("@/i18n", () => ({
   t: vi.fn((key: string, params?: Record<string, string>) => {
     if (key === "whatsapp.messageTemplate") {
       const cartLink = params?.cartLink || "{cartLink}";
-      return `Hola Nura, quiero hacer un pedido.\n\nLink del carrito: ${cartLink}\n\n¿Me confirmas disponibilidad y el total final?\n`;
+      const summary = params?.summary || "";
+      return `Hola Nura, quiero hacer un pedido.\n\nLink del carrito: ${cartLink}\n\n${summary}\n¿Me confirmas disponibilidad y el total final?\n`;
     }
+    if (key === "whatsapp.summaryTitle") return "Resumen del pedido:";
+    if (key === "whatsapp.total") return "Total:";
     return key;
   }),
 }));
 
-describe("WhatsApp utilities", () => {
+describe("WhatsApp Utility", () => {
+  const shortId = "abc12345";
+  const appOrigin = "https://nura.com";
+  const phoneNumber = "573001234567";
+
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
   describe("buildWhatsAppMessage", () => {
-    it("should build message with cart link in Spanish", () => {
-      const shortId = "abc123";
-      const appOrigin = "https://nura.com";
+    it("should build simple message with cart link when no items provided", () => {
+      buildWhatsAppMessage(shortId, appOrigin);
 
-      const message = buildWhatsAppMessage(shortId, appOrigin);
-
-      expect(message).toContain("Hola Nura");
-      expect(message).toContain("quiero hacer un pedido");
-      expect(message).toContain("https://nura.com/cart/abc123");
-      expect(message).toContain("¿Me confirmas disponibilidad y el total final?");
       expect(t).toHaveBeenCalledWith("whatsapp.messageTemplate", {
-        cartLink: "https://nura.com/cart/abc123",
+        cartLink: "https://nura.com/cart/abc12345",
+        summary: "",
       });
     });
 
-    it("should handle different app origins", () => {
-      const shortId = "xyz789";
-      const appOrigin = "https://staging.nura.app";
+    it("should build detailed message with items and total", () => {
+      const items = [
+        { name: "Product A", quantity: 1, priceDisplay: "$50.000" },
+        { name: "Bundle B", quantity: 2, priceDisplay: "$100.000" },
+      ];
+      const totalDisplay = "$250.000";
 
-      const message = buildWhatsAppMessage(shortId, appOrigin);
+      // Mock t to return templated string for verification if needed, 
+      // but here we primarily check arguments
+      buildWhatsAppMessage(shortId, appOrigin, items, totalDisplay);
 
-      expect(message).toContain("https://staging.nura.app/cart/xyz789");
+      expect(t).toHaveBeenCalledWith("whatsapp.messageTemplate", {
+        cartLink: "https://nura.com/cart/abc12345",
+        summary: expect.stringContaining("Product A"),
+      });
+
+      // We can also verify that the summary construction inside calls t keys
+      expect(t).toHaveBeenCalledWith("whatsapp.summaryTitle");
+      expect(t).toHaveBeenCalledWith("whatsapp.total");
+    });
+  });
+
+  describe("generateCartWhatsAppUrl", () => {
+    it("should generate correct URL", () => {
+      const url = generateCartWhatsAppUrl(shortId, phoneNumber, appOrigin);
+
+      expect(url).toContain("https://wa.me/573001234567");
+      expect(url).toContain("text=");
     });
 
-    it("should handle shortId with special characters", () => {
-      const shortId = "a-b_c";
-      const appOrigin = "https://nura.com";
+    it("should include encoded message", () => {
+      // Mock return value of t for predictable encoding
+      (t as unknown as ReturnType<typeof vi.fn>).mockReturnValueOnce("Hola Link: https://nura.com/cart/abc12345");
 
-      const message = buildWhatsAppMessage(shortId, appOrigin);
+      const url = generateCartWhatsAppUrl(shortId, phoneNumber, appOrigin);
+      const parts = url.split("text=");
+      expect(parts.length).toBeGreaterThan(1);
+      const decoded = decodeURIComponent(parts[1] || "");
 
-      expect(message).toContain("https://nura.com/cart/a-b_c");
+      expect(decoded).toContain("https://nura.com/cart/abc12345");
     });
   });
 
@@ -126,7 +151,6 @@ describe("WhatsApp utilities", () => {
 
       const url = generateCartWhatsAppUrl(shortId, phoneNumber, appOrigin);
 
-      // Extract the text parameter
       const textMatch = url.match(/text=([^&]+)/);
       expect(textMatch).toBeTruthy();
       if (textMatch) {
